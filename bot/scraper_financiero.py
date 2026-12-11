@@ -14,12 +14,12 @@ def iniciar_sesion(page: Page, usuario: str, clave: str) -> None:
     page.locator("#log-in").click()
 
     # Espera automática a que la tabla financiera sea visible
-    page.locator("#transactionsTable").wait_for(state="visible")
+    page.locator("table.table").wait_for(state="visible")
 
 
 def extraer_transacciones(page: Page) -> list[dict[str, str]]:
     """Extrae filas de la tabla financiera usando combinadores CSS."""
-    filas = page.locator("#transactionsTable > tbody > tr").all()
+    filas = page.locator("table.table > tbody > tr").all()
     registros: list[dict[str, str]] = []
 
     for fila in filas:
